@@ -1,0 +1,294 @@
+/* Tridon Visual Media — site behavior */
+(function () {
+  "use strict";
+  document.documentElement.classList.remove("no-js");
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Placeholder images: remove <img>s whose file isn't there yet ---------- */
+  $$(".media > img").forEach((img) => {
+    const drop = () => img.remove();
+    if (img.complete && img.naturalWidth === 0) drop();
+    else img.addEventListener("error", drop, { once: true });
+  });
+
+  /* ---------- Hero video: hide if the file is missing so the gradient shows ---------- */
+  const heroVideo = $(".hero-video");
+  if (heroVideo) {
+    const src = heroVideo.querySelector("source");
+    if (src) src.addEventListener("error", () => heroVideo.remove(), { once: true });
+    if (reduceMotion) heroVideo.pause();
+  }
+
+  /* ---------- Header state on scroll ---------- */
+  const header = $(".site-header");
+  const mobileBar = $(".mobile-bar");
+  const hero = $(".hero");
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("is-scrolled", y > 40);
+    if (mobileBar) {
+      const pastHero = hero ? y > hero.offsetHeight * 0.6 : y > 300;
+      mobileBar.classList.toggle("is-visible", pastHero);
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = $(".menu-toggle");
+  const nav = $("#main-nav");
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  toggle.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  $$("a", nav).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false);
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  const reveals = $$(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------- Category filters (one group per section) ---------- */
+  $$("[data-filter-group]").forEach((group) => {
+    const section = group.closest("section") || document;
+    const items = $$("[data-filter-items] > *", section);
+    const buttons = $$(".filter", group);
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        items.forEach((item) => {
+          const show = f === "all" || item.dataset.category === f;
+          item.classList.toggle("is-hidden", !show);
+          if (show) item.classList.add("is-visible");
+        });
+      });
+    });
+  });
+
+  /* ---------- Media modal: videos + photo lightbox ---------- */
+  const modal = $("#reel-modal");
+  const frame = $(".reel-frame", modal);
+  const mVideo = $("video", modal);
+  const mImg = $(".lb-img", modal);
+  const caption = $(".reel-caption", modal);
+  let lastFocus = null;
+  let gallery = [];
+  let galleryIndex = 0;
+
+  const showModal = () => {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+    $(".reel-close", modal).focus();
+  };
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    mVideo.pause();
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      modal.hidden = true;
+      mVideo.removeAttribute("src");
+      mVideo.load();
+    }, 400);
+    if (lastFocus) lastFocus.focus();
+  };
+
+  const openVideo = (src, title) => {
+    modal.classList.remove("is-photo");
+    frame.classList.remove("is-missing");
+    caption.textContent = title || "";
+    mVideo.onerror = () => frame.classList.add("is-missing");
+    mVideo.src = src;
+    showModal();
+    mVideo.play().catch(() => {});
+  };
+
+  const showPhoto = (i) => {
+    galleryIndex = (i + gallery.length) % gallery.length;
+    const item = gallery[galleryIndex];
+    const thumb = $("img", item);
+    mImg.src = item.dataset.full;
+    mImg.alt = thumb ? thumb.alt : "";
+    caption.textContent = `${galleryIndex + 1} / ${gallery.length}`;
+  };
+  const openPhoto = (item) => {
+    gallery = $$(".photo-item:not(.is-hidden)");
+    modal.classList.add("is-photo");
+    frame.classList.remove("is-missing");
+    mVideo.pause();
+    showPhoto(gallery.indexOf(item));
+    showModal();
+  };
+
+  $$("[data-open-reel]").forEach((b) => b.addEventListener("click", () => openVideo(mVideo.dataset.reel, "Showreel")));
+  $(".reel-close", modal).addEventListener("click", closeModal);
+  $(".lb-prev", modal).addEventListener("click", () => showPhoto(galleryIndex - 1));
+  $(".lb-next", modal).addEventListener("click", () => showPhoto(galleryIndex + 1));
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") closeModal();
+    if (modal.classList.contains("is-photo")) {
+      if (e.key === "ArrowLeft") showPhoto(galleryIndex - 1);
+      if (e.key === "ArrowRight") showPhoto(galleryIndex + 1);
+    }
+  });
+
+  const activate = (el, fn) => {
+    el.addEventListener("click", fn);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); }
+    });
+  };
+
+  /* ---------- Work cards: hover preview, click for full video ---------- */
+  const canHover = window.matchMedia("(hover: hover)").matches;
+  $$(".work-card").forEach((card) => {
+    const media = $(".media", card);
+    const play = document.createElement("span");
+    play.className = "play";
+    play.setAttribute("aria-hidden", "true");
+    media.appendChild(play);
+
+    if (card.dataset.full) activate(card, () => openVideo(card.dataset.full, card.dataset.title));
+
+    const src = card.dataset.video;
+    if (!src || !canHover || reduceMotion) return;
+    let video = null;
+    let broken = false;
+    card.addEventListener("mouseenter", () => {
+      if (broken) return;
+      if (!video) {
+        video = document.createElement("video");
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.src = src;
+        video.addEventListener("error", () => { broken = true; video.remove(); }, { once: true });
+        media.appendChild(video);
+      }
+      video.play().then(() => card.classList.add("is-playing")).catch(() => {});
+    });
+    card.addEventListener("mouseleave", () => {
+      card.classList.remove("is-playing");
+      if (video && !broken) video.pause();
+    });
+  });
+
+  /* ---------- Photo grid: open in lightbox ---------- */
+  $$(".photo-item").forEach((item) => activate(item, () => openPhoto(item)));
+
+  /* ---------- Studio background loop: start when it scrolls into view ---------- */
+  const studioVideo = $(".studio-video");
+  if (studioVideo && !reduceMotion && "IntersectionObserver" in window) {
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (!studioVideo.src) studioVideo.src = studioVideo.dataset.src;
+          studioVideo.play().catch(() => {});
+        } else if (studioVideo.src) {
+          studioVideo.pause();
+        }
+      });
+    }, { threshold: 0.2 });
+    so.observe(studioVideo);
+  }
+
+  /* ---------- Service links prefill the quote form ---------- */
+  const form = $("#quote-form");
+  const serviceSelect = form ? $("select[name=service]", form) : null;
+  $$("[data-service]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!serviceSelect) return;
+      const value = link.dataset.service;
+      const option = Array.from(serviceSelect.options).find((o) => o.value === value || o.text === value);
+      if (option) serviceSelect.value = option.value;
+    });
+  });
+
+  /* ---------- Quote form ---------- */
+  if (form) {
+    const status = $(".form-status", form);
+    const setStatus = (msg, isError) => {
+      status.textContent = msg;
+      status.classList.toggle("is-error", !!isError);
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let firstInvalid = null;
+      $$("[required]", form).forEach((field) => {
+        const ok = field.checkValidity() && field.value.trim() !== "";
+        field.classList.toggle("is-invalid", !ok);
+        if (!ok && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) {
+        setStatus("Please fill in the highlighted fields.", true);
+        firstInvalid.focus();
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        setStatus("The form isn't connected yet. Call 952-563-9941 for a quote.", true);
+        return;
+      }
+
+      const btn = $("button[type=submit]", form);
+      btn.disabled = true;
+      setStatus("Sending…");
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        setStatus("Thanks! We'll be in touch with a custom quote.");
+      } catch (err) {
+        setStatus("Something went wrong. Please call 952-563-9941.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    form.addEventListener("input", (e) => {
+      if (e.target.classList.contains("is-invalid") && e.target.value.trim()) {
+        e.target.classList.remove("is-invalid");
+      }
+    });
+  }
+
+  /* ---------- Footer year ---------- */
+  $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();
