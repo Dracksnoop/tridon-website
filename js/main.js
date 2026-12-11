@@ -289,6 +289,147 @@
     });
   }
 
+  /* ---------- Hero words: dust particles drifting off the letters (logo look) ---------- */
+  const particleWords = $$("[data-particles]");
+  const particleHost = particleWords.length ? particleWords[0].closest(".hero-content") : null;
+  if (particleHost) {
+    const layer = document.createElement("div");
+    layer.className = "particle-layer";
+    layer.setAttribute("aria-hidden", "true");
+    particleHost.appendChild(layer);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    const words = particleWords.map((el) => {
+      const canvas = document.createElement("canvas");
+      layer.appendChild(canvas);
+      return { el, canvas, ctx: canvas.getContext("2d"), edge: [], fill: [], specks: [], parts: [] };
+    });
+
+    // Rasterise the word off-screen to learn where its letters are, then place static specks.
+    const measure = (wd) => {
+      const { el, canvas, ctx } = wd;
+      let x = 0;
+      let y = 0;
+      let n = el;
+      while (n && n !== particleHost) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const cs = getComputedStyle(el);
+      const size = parseFloat(cs.fontSize);
+      const pad = { l: size * 0.15, r: size * 0.9, t: size * 0.35, b: size * 0.25 };
+      const cw = w + pad.l + pad.r;
+      const ch = h + pad.t + pad.b;
+      Object.assign(canvas.style, { left: `${x - pad.l}px`, top: `${y - pad.t}px`, width: `${cw}px`, height: `${ch}px` });
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const off = document.createElement("canvas");
+      off.width = Math.max(1, Math.ceil(w));
+      off.height = Math.max(1, Math.ceil(h));
+      const o = off.getContext("2d");
+      o.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      if ("letterSpacing" in o) o.letterSpacing = cs.letterSpacing;
+      const m = o.measureText(el.textContent);
+      o.fillStyle = "#fff";
+      o.fillText(el.textContent, 0, m.fontBoundingBoxAscent || size * 0.8);
+      const data = o.getImageData(0, 0, off.width, off.height).data;
+      const at = (px, py) => data[(py * off.width + px) * 4 + 3];
+      const step = Math.max(1, Math.round(size / 60));
+      wd.edge = [];
+      wd.fill = [];
+      for (let py = step; py < off.height - step; py += step) {
+        for (let px = step; px < off.width - step; px += step) {
+          if (at(px, py) < 128) continue;
+          const isEdge = at(px + step, py) < 128 || at(px - step, py) < 128 || at(px, py + step) < 128 || at(px, py - step) < 128;
+          (isEdge ? wd.edge : wd.fill).push([px + pad.l, py + pad.t]);
+        }
+      }
+
+      const sc = size / 120;
+      wd.specks = [];
+      const nSpecks = Math.round(w / 3.5);
+      for (let i = 0; i < nSpecks && wd.edge.length; i++) {
+        const [ex, ey] = wd.edge[(Math.random() * wd.edge.length) | 0];
+        const ang = rand(-Math.PI * 0.6, Math.PI * 0.35); // mostly up and to the right
+        const dist = rand(2, size * 0.16);
+        wd.specks.push({ x: ex + Math.cos(ang) * dist, y: ey + Math.sin(ang) * dist, r: rand(0.6, 2.2) * sc, a: rand(0.3, 0.85), tw: rand(0, 6.28) });
+      }
+      Object.assign(wd, { size, w, cw, ch, parts: [] });
+    };
+
+    const spawn = (wd) => {
+      const pool = Math.random() < 0.75 ? wd.edge : wd.fill;
+      if (!pool.length) return;
+      // favour the right-hand side so the word "blows away" like the logo
+      let pt = pool[(Math.random() * pool.length) | 0];
+      const pt2 = pool[(Math.random() * pool.length) | 0];
+      if (pt2[0] > pt[0]) pt = pt2;
+      const sc = wd.size / 120;
+      wd.parts.push({ x: pt[0], y: pt[1], vx: rand(0.15, 1.1) * sc, vy: rand(-0.45, 0.15) * sc, r: rand(0.6, 2.2) * sc, life: 0, max: rand(50, 150), a: rand(0.5, 1) });
+    };
+
+    const draw = (animate) => {
+      const t = performance.now() / 1000;
+      words.forEach((wd) => {
+        const { ctx } = wd;
+        ctx.clearRect(0, 0, wd.cw, wd.ch);
+        ctx.fillStyle = "#fff";
+        wd.specks.forEach((p) => {
+          ctx.globalAlpha = animate ? p.a * (0.7 + 0.3 * Math.sin(t * 2 + p.tw)) : p.a;
+          ctx.fillRect(p.x, p.y, p.r, p.r);
+        });
+        if (animate) {
+          const max = Math.round(wd.w / 2.2);
+          for (let i = 0; i < 3 && wd.parts.length < max; i++) spawn(wd);
+          wd.parts = wd.parts.filter((p) => {
+            p.life += 1;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 1.01;
+            p.vy -= 0.004;
+            const k = 1 - p.life / p.max;
+            if (k <= 0) return false;
+            ctx.globalAlpha = p.a * k;
+            ctx.fillRect(p.x, p.y, p.r, p.r);
+            return true;
+          });
+        }
+        ctx.globalAlpha = 1;
+      });
+    };
+
+    let running = false;
+    let heroVisible = true;
+    let raf = 0;
+    const loop = () => { draw(true); raf = requestAnimationFrame(loop); };
+    const start = () => {
+      if (running || reduceMotion || !heroVisible || document.hidden) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+    const setup = () => { words.forEach(measure); if (reduceMotion) draw(false); };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      setup();
+      // wait for the headline's rise-in animation before the dust starts
+      setTimeout(() => {
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => {
+            heroVisible = entries[0].isIntersecting;
+            if (heroVisible) start(); else stop();
+          }).observe(particleHost.closest(".hero") || particleHost);
+        }
+        start();
+      }, 1100);
+    });
+    let resizeTimer;
+    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(setup, 150); });
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

@@ -40,6 +40,16 @@
   </script>
 </head>
 <body>
+  <!-- Distressed texture for the hero words (matches the logo's grunge look) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="grunge" x="-3%" y="-10%" width="106%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="4" seed="11" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 0 0 0 10.6" result="holes" />
+      <feComposite in="SourceGraphic" in2="holes" operator="in" result="eroded" />
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="4" result="warp" />
+      <feDisplacementMap in="eroded" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
@@ -80,8 +90,8 @@
       <div class="container hero-content">
         <p class="eyebrow eyebrow-light">Minneapolis Video Production</p>
         <h1 class="hero-title">
-          Video that builds trust.<br />
-          <em>And drives sales.</em>
+          Video that <span class="grunge" data-particles>builds</span> trust.<br />
+          <em>And drives <span class="grunge" data-particles>sales.</span></em>
         </h1>
         <p class="hero-sub">Minneapolis video production for testimonials, brand stories, social content and events.</p>
         <div class="btn-row">
@@ -105,7 +115,71 @@
       </div>
     </section>
 
-    <!-- ============ 3. SERVICES ============ -->
+    <!-- ============ 3. FEATURED WORK ============ -->
+    <section class="work section section-dark" id="work">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <p class="eyebrow eyebrow-light">Featured work</p>
+            <h2 class="section-title">See it in <em>action.</em></h2>
+          </div>
+          <div class="work-filters" role="group" aria-label="Filter work by category" data-filter-group>
+            <button class="filter is-active" data-filter="all">All</button>
+            <button class="filter" data-filter="testimonials">Testimonials</button>
+            <button class="filter" data-filter="commercial">Commercial</button>
+            <button class="filter" data-filter="brand">Brand Story</button>
+            <button class="filter" data-filter="events">Events</button>
+            <button class="filter" data-filter="social">Social</button>
+          </div>
+        </div>
+
+        <!-- Hover plays the short preview; click opens the full video. -->
+        <div class="work-grid" data-filter-items>
+          <article class="work-card reveal" data-category="testimonials" data-video="assets/video/work/client-testimonials-preview.mp4" data-full="assets/video/work/client-testimonials.mp4" data-title="Client Testimonials" tabindex="0" role="button" aria-label="Play Client Testimonials">
+            <div class="media media-dark" data-label="Client Testimonials">
+              <img src="assets/img/work/client-testimonials.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="work-meta"><span>Testimonials</span><h3>Client Testimonials</h3></div>
+          </article>
+          <article class="work-card reveal" data-category="commercial" data-video="assets/video/work/manufacturing-promo-preview.mp4" data-full="assets/video/work/manufacturing-promo.mp4" data-title="Manufacturing Promo" tabindex="0" role="button" aria-label="Play Manufacturing Promo">
+            <div class="media media-dark" data-label="Manufacturing Promo">
+              <img src="assets/img/work/manufacturing-promo.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="work-meta"><span>Commercial</span><h3>Manufacturing Promo</h3></div>
+          </article>
+          <article class="work-card reveal" data-category="events" data-video="assets/video/work/gala-recap-preview.mp4" data-full="assets/video/work/gala-recap.mp4" data-title="Gala Event Recap" tabindex="0" role="button" aria-label="Play Gala Event Recap">
+            <div class="media media-dark" data-label="Gala Event Recap">
+              <img src="assets/img/work/gala-recap.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="work-meta"><span>Events</span><h3>Gala Event Recap</h3></div>
+          </article>
+          <article class="work-card reveal" data-category="brand" data-video="assets/video/work/urban-farm-story-preview.mp4" data-full="assets/video/work/urban-farm-story.mp4" data-title="Urban Farm Story" tabindex="0" role="button" aria-label="Play Urban Farm Story">
+            <div class="media media-dark" data-label="Urban Farm Story">
+              <img src="assets/img/work/urban-farm-story.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="work-meta"><span>Brand Story</span><h3>Urban Farm Story</h3></div>
+          </article>
+          <article class="work-card reveal" data-category="social" data-video="assets/video/work/social-ads-preview.mp4" data-full="assets/video/work/social-ads.mp4" data-title="Social Ads" tabindex="0" role="button" aria-label="Play Social Ads">
+            <div class="media media-dark" data-label="Social Ads">
+              <img src="assets/img/work/social-ads.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="work-meta"><span>Social</span><h3>Social Ads</h3></div>
+          </article>
+          <article class="work-card reveal" data-category="commercial" data-video="assets/video/work/construction-recap-preview.mp4" data-full="assets/video/work/construction-recap.mp4" data-title="Construction Project Recap" tabindex="0" role="button" aria-label="Play Construction Project Recap">
+            <div class="media media-dark" data-label="Construction Project Recap">
+              <img src="assets/img/work/construction-recap.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="work-meta"><span>Commercial</span><h3>Construction Project Recap</h3></div>
+          </article>
+        </div>
+
+        <div class="center reveal">
+          <a href="work.html" class="btn btn-ghost-light">View All Work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SERVICES ============ -->
     <section class="services section" id="services">
       <div class="container">
         <div class="section-head reveal">
@@ -193,142 +267,7 @@
       </div>
     </section>
 
-    <!-- ============ 4. FEATURED WORK ============ -->
-    <section class="work section section-dark" id="work">
-      <div class="container">
-        <div class="section-head section-head-split reveal">
-          <div>
-            <p class="eyebrow eyebrow-light">Featured work</p>
-            <h2 class="section-title">See it in <em>action.</em></h2>
-          </div>
-          <div class="work-filters" role="group" aria-label="Filter work by category" data-filter-group>
-            <button class="filter is-active" data-filter="all">All</button>
-            <button class="filter" data-filter="testimonials">Testimonials</button>
-            <button class="filter" data-filter="commercial">Commercial</button>
-            <button class="filter" data-filter="brand">Brand Story</button>
-            <button class="filter" data-filter="events">Events</button>
-            <button class="filter" data-filter="social">Social</button>
-          </div>
-        </div>
-
-        <!-- Hover plays the short preview; click opens the full video. -->
-        <div class="work-grid" data-filter-items>
-          <article class="work-card reveal" data-category="testimonials" data-video="assets/video/work/client-testimonials-preview.mp4" data-full="assets/video/work/client-testimonials.mp4" data-title="Client Testimonials" tabindex="0" role="button" aria-label="Play Client Testimonials">
-            <div class="media media-dark" data-label="Client Testimonials">
-              <img src="assets/img/work/client-testimonials.jpg" alt="" loading="lazy" />
-            </div>
-            <div class="work-meta"><span>Testimonials</span><h3>Client Testimonials</h3></div>
-          </article>
-          <article class="work-card reveal" data-category="commercial" data-video="assets/video/work/manufacturing-promo-preview.mp4" data-full="assets/video/work/manufacturing-promo.mp4" data-title="Manufacturing Promo" tabindex="0" role="button" aria-label="Play Manufacturing Promo">
-            <div class="media media-dark" data-label="Manufacturing Promo">
-              <img src="assets/img/work/manufacturing-promo.jpg" alt="" loading="lazy" />
-            </div>
-            <div class="work-meta"><span>Commercial</span><h3>Manufacturing Promo</h3></div>
-          </article>
-          <article class="work-card reveal" data-category="events" data-video="assets/video/work/gala-recap-preview.mp4" data-full="assets/video/work/gala-recap.mp4" data-title="Gala Event Recap" tabindex="0" role="button" aria-label="Play Gala Event Recap">
-            <div class="media media-dark" data-label="Gala Event Recap">
-              <img src="assets/img/work/gala-recap.jpg" alt="" loading="lazy" />
-            </div>
-            <div class="work-meta"><span>Events</span><h3>Gala Event Recap</h3></div>
-          </article>
-          <article class="work-card reveal" data-category="brand" data-video="assets/video/work/urban-farm-story-preview.mp4" data-full="assets/video/work/urban-farm-story.mp4" data-title="Urban Farm Story" tabindex="0" role="button" aria-label="Play Urban Farm Story">
-            <div class="media media-dark" data-label="Urban Farm Story">
-              <img src="assets/img/work/urban-farm-story.jpg" alt="" loading="lazy" />
-            </div>
-            <div class="work-meta"><span>Brand Story</span><h3>Urban Farm Story</h3></div>
-          </article>
-          <article class="work-card reveal" data-category="social" data-video="assets/video/work/social-ads-preview.mp4" data-full="assets/video/work/social-ads.mp4" data-title="Social Ads" tabindex="0" role="button" aria-label="Play Social Ads">
-            <div class="media media-dark" data-label="Social Ads">
-              <img src="assets/img/work/social-ads.jpg" alt="" loading="lazy" />
-            </div>
-            <div class="work-meta"><span>Social</span><h3>Social Ads</h3></div>
-          </article>
-          <article class="work-card reveal" data-category="commercial" data-video="assets/video/work/construction-recap-preview.mp4" data-full="assets/video/work/construction-recap.mp4" data-title="Construction Project Recap" tabindex="0" role="button" aria-label="Play Construction Project Recap">
-            <div class="media media-dark" data-label="Construction Project Recap">
-              <img src="assets/img/work/construction-recap.jpg" alt="" loading="lazy" />
-            </div>
-            <div class="work-meta"><span>Commercial</span><h3>Construction Project Recap</h3></div>
-          </article>
-        </div>
-
-        <div class="center reveal">
-          <a href="work.html" class="btn btn-ghost-light">View All Work</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 5. PROOF ============ -->
-    <section class="proof section" id="proof">
-      <div class="container">
-        <div class="section-head center reveal">
-          <p class="eyebrow">Clients</p>
-          <h2 class="section-title">Trusted by Twin Cities businesses.</h2>
-        </div>
-
-        <!-- TODO: replace with grayscale client logos (assets/img/logos/*.svg) -->
-        <ul class="logo-wall reveal" aria-label="Client logos">
-          <li>Client logo</li><li>Client logo</li><li>Client logo</li>
-          <li>Client logo</li><li>Client logo</li><li>Client logo</li>
-        </ul>
-
-        <!-- TODO: replace placeholders with real quotes, names and businesses -->
-        <div class="quotes">
-          <figure class="quote-card reveal">
-            <blockquote>“Testimonial 1: client quote goes here.”</blockquote>
-            <figcaption>
-              <span class="quote-avatar" aria-hidden="true"></span>
-              <span><strong>Client Name</strong><br />Business</span>
-            </figcaption>
-          </figure>
-          <figure class="quote-card reveal">
-            <blockquote>“Testimonial 2: client quote goes here.”</blockquote>
-            <figcaption>
-              <span class="quote-avatar" aria-hidden="true"></span>
-              <span><strong>Client Name</strong><br />Business</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 6. HOW IT WORKS ============ -->
-    <section class="process section section-tint" id="process">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">How it works</p>
-          <h2 class="section-title">Simple from start to finish.</h2>
-        </div>
-
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-num">01</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
-            <h3>Plan</h3>
-            <p>We map the concept with you.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num">02</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
-            <h3>Shoot</h3>
-            <p>We film at your location or our studio.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num">03</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>
-            <h3>Edit</h3>
-            <p>Cuts, color, sound and captions.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-num">04</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c-1-3 0-6 3-9 3-3 7-5 11-5 0 4-2 8-5 11-3 3-6 4-9 3z"/><circle cx="14.5" cy="9.5" r="1.5"/><path d="M5 19l3-3"/></svg>
-            <h3>Launch</h3>
-            <p>Ready for your website and every platform.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ 7. WAYS TO WORK WITH US ============ -->
+    <!-- ============ 5. WAYS TO WORK WITH US ============ -->
     <section class="ways section" id="packages">
       <div class="container">
         <div class="section-head reveal">
@@ -366,40 +305,7 @@
       </div>
     </section>
 
-    <!-- ============ 8. WHY TRIDON ============ -->
-    <section class="why section section-tint" id="why">
-      <div class="container why-layout">
-        <div class="section-head reveal">
-          <p class="eyebrow">Why Tridon</p>
-          <h2 class="section-title">Built to feel real.<br /><em>Built to perform.</em></h2>
-        </div>
-
-        <div class="why-grid">
-          <div class="why-item reveal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            <h3>Authentic, not scripted</h3>
-            <p>Natural moments, no stiff lines.</p>
-          </div>
-          <div class="why-item reveal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1.2"/><path d="M6 19h6"/></svg>
-            <h3>Every format</h3>
-            <p>Widescreen for your site, vertical for social.</p>
-          </div>
-          <div class="why-item reveal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="8.5" y="9.5" width="7" height="5" rx="1"/><path d="M7 7l2 2.5M17 7l-2 2.5M7 17l2-2.5M17 17l-2-2.5"/></svg>
-            <h3>Full crew</h3>
-            <p>Up to 4 operators, plus drone footage.</p>
-          </div>
-          <div class="why-item reveal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><rect x="9" y="13" width="6" height="8"/></svg>
-            <h3>Studio on call</h3>
-            <p>Our Minneapolis studio, from $150/hr.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 9. THE STUDIO ============ -->
+    <!-- ============ 6. THE STUDIO ============ -->
     <section class="studio" id="studio">
       <div class="studio-media media media-dark">
         <img src="assets/img/studio.jpg" alt="The Tridon Visual Media podcast and video studio in Minneapolis" loading="lazy" />
@@ -419,7 +325,44 @@
       </div>
     </section>
 
-    <!-- ============ 10. THE TEAM ============ -->
+    <!-- ============ 7. HOW IT WORKS ============ -->
+    <section class="process section section-tint" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">Simple from start to finish.</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
+            <h3>Plan</h3>
+            <p>We map the concept with you.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+            <h3>Shoot</h3>
+            <p>We film at your location or our studio.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>
+            <h3>Edit</h3>
+            <p>Cuts, color, sound and captions.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c-1-3 0-6 3-9 3-3 7-5 11-5 0 4-2 8-5 11-3 3-6 4-9 3z"/><circle cx="14.5" cy="9.5" r="1.5"/><path d="M5 19l3-3"/></svg>
+            <h3>Launch</h3>
+            <p>Ready for your website and every platform.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 8. THE TEAM ============ -->
     <section class="team section" id="team">
       <div class="container">
         <div class="section-head reveal">
@@ -458,6 +401,73 @@
               <img src="assets/img/team-kuchlong.jpg" alt="Kuchlong K." loading="lazy" />
             </div>
             <figcaption><h3>Kuchlong K.</h3><p>Cinematographer</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. WHY TRIDON ============ -->
+    <section class="why section section-tint" id="why">
+      <div class="container why-layout">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why Tridon</p>
+          <h2 class="section-title">Built to feel real.<br /><em>Built to perform.</em></h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-item reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            <h3>Authentic, not scripted</h3>
+            <p>Natural moments, no stiff lines.</p>
+          </div>
+          <div class="why-item reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1.2"/><path d="M6 19h6"/></svg>
+            <h3>Every format</h3>
+            <p>Widescreen for your site, vertical for social.</p>
+          </div>
+          <div class="why-item reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="8.5" y="9.5" width="7" height="5" rx="1"/><path d="M7 7l2 2.5M17 7l-2 2.5M7 17l2-2.5M17 17l-2-2.5"/></svg>
+            <h3>Full crew</h3>
+            <p>Up to 4 operators, plus drone footage.</p>
+          </div>
+          <div class="why-item reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><rect x="9" y="13" width="6" height="8"/></svg>
+            <h3>Studio on call</h3>
+            <p>Our Minneapolis studio, from $150/hr.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. PROOF ============ -->
+    <section class="proof section" id="proof">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Clients</p>
+          <h2 class="section-title">Trusted by Twin Cities businesses.</h2>
+        </div>
+
+        <!-- TODO: replace with grayscale client logos (assets/img/logos/*.svg) -->
+        <ul class="logo-wall reveal" aria-label="Client logos">
+          <li>Client logo</li><li>Client logo</li><li>Client logo</li>
+          <li>Client logo</li><li>Client logo</li><li>Client logo</li>
+        </ul>
+
+        <!-- TODO: replace placeholders with real quotes, names and businesses -->
+        <div class="quotes">
+          <figure class="quote-card reveal">
+            <blockquote>“Testimonial 1: client quote goes here.”</blockquote>
+            <figcaption>
+              <span class="quote-avatar" aria-hidden="true"></span>
+              <span><strong>Client Name</strong><br />Business</span>
+            </figcaption>
+          </figure>
+          <figure class="quote-card reveal">
+            <blockquote>“Testimonial 2: client quote goes here.”</blockquote>
+            <figcaption>
+              <span class="quote-avatar" aria-hidden="true"></span>
+              <span><strong>Client Name</strong><br />Business</span>
+            </figcaption>
           </figure>
         </div>
       </div>
