@@ -1,6 +1,6 @@
 /* =========================================================
    Tridon Visual Media — site styles
-   Dark studio look: black throughout, white type, one cinematic accent.
+   Dark studio look: black throughout, white type, one blood-red accent.
    ========================================================= */
 
 :root {
@@ -14,8 +14,9 @@
   --muted-light: rgba(255, 255, 255, 0.68);
   --line: rgba(255, 255, 255, 0.12);
   --line-light: rgba(255, 255, 255, 0.16);
-  --accent: #d24a26;
-  --accent-dark: #b33c1c;
+  --accent: #a4060f;        /* blood red: buttons, fills, glows */
+  --accent-dark: #7a040b;
+  --accent-text: #e0262f;   /* brighter blood red so small text stays readable on black */
 
   --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
@@ -45,7 +46,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 h1, h2, h3, h4, p, ol, ul, figure, blockquote { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
@@ -132,7 +133,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 }
 .media-dark {
   background:
-    radial-gradient(120% 90% at 80% 0%, rgba(210,74,38,0.28), transparent 55%),
+    radial-gradient(120% 90% at 80% 0%, rgba(164,6,15,0.28), transparent 55%),
     linear-gradient(150deg, #2b2825, #141311);
 }
 .media::before {
@@ -201,7 +202,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .hero-media {
   position: absolute; inset: 0;
   background:
-    radial-gradient(70% 60% at 75% 30%, rgba(210,74,38,0.35), transparent 60%),
+    radial-gradient(70% 60% at 75% 30%, rgba(164,6,15,0.35), transparent 60%),
     radial-gradient(60% 50% at 15% 80%, rgba(120,100,80,0.35), transparent 60%),
     linear-gradient(160deg, #26231f, #0b0a09);
 }
@@ -258,7 +259,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
   letter-spacing: -0.025em;
   font-weight: 400;
 }
-.intro-text em { color: var(--accent); }
+.intro-text em { color: var(--accent-text); }
 
 /* ---------- 3. Services ---------- */
 .services-core { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
@@ -273,7 +274,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .service-tile:hover .media::after { opacity: 0.12; }
 
 .service-body { padding-top: 22px; }
-.service-num { display: block; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); margin-bottom: 6px; }
+.service-num { display: block; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent-text); margin-bottom: 6px; }
 .service-tile-lg h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
 .service-tile-lg p { color: var(--muted); margin-bottom: 18px; max-width: 34ch; }
 .service-tile-lg .service-body { transition: transform 0.6s var(--ease); }
@@ -371,7 +372,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .step-num { position: absolute; top: 36px; right: 20px; font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--muted); }
 .step-icon, .why-item svg {
   width: 40px; height: 40px; margin-bottom: 40px;
-  fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--accent-text); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
 }
 .step h3 { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
 .step p { color: var(--muted); max-width: 24ch; }
@@ -391,7 +392,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .way-card:hover { background: var(--surface); border-color: rgba(255,255,255,0.24); transform: translateY(-6px); }
 .way-card:hover p { color: var(--muted-light); }
 .way-card:hover .way-price { color: #f07a55; }
-.way-price { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: auto; padding-bottom: 48px; font-weight: 500; }
+.way-price { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-text); margin-bottom: auto; padding-bottom: 48px; font-weight: 500; }
 .way-card h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
 .way-card p { color: var(--muted); margin-bottom: 28px; transition: color 0.5s var(--ease); }
 .way-card .arrow-link { align-self: flex-start; }
@@ -420,7 +421,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .studio-pin { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .studio-pin a { border-bottom: 1px solid var(--line); }
 .studio-pin a:hover { border-color: var(--text); }
-.studio-pin svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.studio-pin svg { width: 20px; height: 20px; fill: none; stroke: var(--accent-text); stroke-width: 1.6; }
 .studio-card .btn { margin-top: 8px; }
 
 /* ---------- 10. Team ---------- */
@@ -465,12 +466,12 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .cta {
   color: var(--white);
   background:
-    radial-gradient(60% 80% at 100% 0%, rgba(210,74,38,0.22), transparent 60%),
-    radial-gradient(50% 70% at 0% 100%, rgba(210,74,38,0.12), transparent 60%),
+    radial-gradient(60% 80% at 100% 0%, rgba(164,6,15,0.22), transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(164,6,15,0.12), transparent 60%),
     var(--ink);
   border-top: 1px solid var(--line);
 }
-.cta .eyebrow-light { color: var(--accent); }
+.cta .eyebrow-light { color: var(--accent-text); }
 .cta-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
 .cta-title { font-size: clamp(42px, 6vw, 88px); line-height: 0.98; font-weight: 500; letter-spacing: -0.04em; margin-bottom: 24px; }
 .cta-sub { font-size: 19px; color: rgba(255,255,255,0.88); margin-bottom: 40px; max-width: 440px; }
@@ -494,7 +495,7 @@ a:hover .arrow-link::after, .arrow-link:hover::after { transform: translateX(4px
 .quote-form option { color: #000; background: #fff; }
 .quote-form ::placeholder { color: rgba(255,255,255,0.35); }
 .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { outline: none; border-color: var(--text); }
-.quote-form .is-invalid { border-color: var(--accent); }
+.quote-form .is-invalid { border-color: var(--accent-text); }
 .quote-form .btn { margin-top: 8px; }
 .form-status { font-size: 14px; min-height: 1.4em; color: var(--muted); }
 .form-status.is-error { color: #ff7a52; }
