@@ -259,7 +259,7 @@
 
       const endpoint = form.dataset.endpoint;
       if (!endpoint) {
-        setStatus("The form isn't connected yet. Call 952-563-9941 for a quote.", true);
+        setStatus("The form isn't connected yet. Call 218-370-1624 for a quote.", true);
         return;
       }
 
@@ -276,7 +276,7 @@
         form.reset();
         setStatus("Thanks! We'll be in touch with a custom quote.");
       } catch (err) {
-        setStatus("Something went wrong. Please call 952-563-9941.", true);
+        setStatus("Something went wrong. Please call 218-370-1624.", true);
       } finally {
         btn.disabled = false;
       }
