@@ -19,7 +19,17 @@
   if (heroVideo) {
     const src = heroVideo.querySelector("source");
     if (src) src.addEventListener("error", () => heroVideo.remove(), { once: true });
-    if (reduceMotion) heroVideo.pause();
+    if (reduceMotion) {
+      heroVideo.pause();
+    } else {
+      // Some browsers block autoplay (Safari in Low Power Mode, data-saver modes).
+      // Try now, and again on the visitor's first tap, click or key press, which they allow.
+      const tryPlay = () => { if (heroVideo.paused) heroVideo.play().catch(() => {}); };
+      tryPlay();
+      ["pointerdown", "touchstart", "keydown"].forEach((type) =>
+        window.addEventListener(type, tryPlay, { once: true, passive: true })
+      );
+    }
   }
 
   /* ---------- Header state on scroll ---------- */
